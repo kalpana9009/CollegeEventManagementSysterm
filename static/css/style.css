@@ -1,0 +1,285 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f8fafc;
+    color: #172033;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: white;
+}
+
+.navbar h2 span {
+    color: #6558e8;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 600;
+}
+
+.login-btn {
+    background: #6558e8;
+    color: white !important;
+    padding: 12px 24px;
+    border-radius: 8px;
+}
+
+.hero {
+    min-height: 520px;
+    display: flex;
+    align-items: center;
+    padding: 70px 8%;
+    background: linear-gradient(120deg, #171c3d, #5545a9);
+    color: white;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.tagline {
+    color: #7668ef;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.hero .tagline {
+    color: #c6bcff;
+}
+
+.hero h1 {
+    font-size: 52px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #b8aaff;
+}
+
+.hero-content > p:not(.tagline) {
+    color: #ddd9f5;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.primary-btn {
+    display: inline-block;
+    background: #7565ed;
+    color: white;
+    text-decoration: none;
+    padding: 15px 28px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.events {
+    padding: 75px 8%;
+    text-align: center;
+}
+
+.events h2 {
+    font-size: 35px;
+    margin-bottom: 40px;
+}
+
+.event-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.event-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    text-align: left;
+    box-shadow: 0 5px 25px #00000010;
+    transition: 0.3s;
+}
+
+.event-card:hover {
+    transform: translateY(-8px);
+}
+
+.event-image {
+    height: 170px;
+    background: #e9e7ff;
+    display: grid;
+    place-items: center;
+    font-size: 65px;
+}
+
+.event-info {
+    padding: 25px;
+}
+
+.event-info span {
+    color: #6558e8;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.event-info h3 {
+    margin: 12px 0;
+}
+
+.event-info p {
+    color: #777;
+    margin-bottom: 20px;
+}
+
+.event-info button {
+    background: #6558e8;
+    color: white;
+    border: none;
+    padding: 11px 20px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+footer {
+    background: #171c3d;
+    color: white;
+    text-align: center;
+    padding: 40px 15px;
+    line-height: 2;
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .event-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Authentication Pages */
+
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    background: linear-gradient(120deg, #171c3d, #5545a9);
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 430px;
+    padding: 40px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 35px #0003;
+    text-align: center;
+}
+
+.auth-card h1 {
+    margin-bottom: 10px;
+    color: #25234b;
+}
+
+.auth-card p {
+    margin: 15px 0;
+    color: #777;
+}
+
+.auth-card input {
+    width: 100%;
+    padding: 14px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    outline: none;
+}
+
+.auth-card input:focus {
+    border-color: #6558e8;
+}
+
+.auth-card button {
+    width: 100%;
+    padding: 14px;
+    margin: 15px 0;
+    border: none;
+    border-radius: 7px;
+    background: #6558e8;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.auth-card a {
+    color: #6558e8;
+    text-decoration: none;
+}
+
+.message {
+    color: #dc2626 !important;
+    font-size: 14px;
+}
+
+.dashboard {
+    padding: 70px 8%;
+}
+
+.dashboard h1 {
+    color: #25234b;
+    margin-bottom: 12px;
+}
+
+.dashboard-card {
+    margin-top: 35px;
+    padding: 35px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 5px 25px #00000010;
+}
+
+.dashboard-card a {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 22px;
+    background: #6558e8;
+    color: white;
+    border-radius: 7px;
+    text-decoration: none;
+}
+

@@ -1,0 +1,33 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<nav class="navbar">
+    <h2>Campus<span>Events.</span></h2>
+    <form method="POST" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button class="login-btn" type="submit">Logout</button>
+    </form>
+</nav>
+
+<section class="dashboard">
+    <h1>Welcome, {{ request.user.username }}!</h1>
+    <p>You are successfully logged in.</p>
+
+    <div class="dashboard-card">
+        <h2>Student Dashboard</h2>
+        <p>Explore upcoming college events and register for your favourite activities.</p>
+        <a href="{% url 'home' %}">Explore Events</a>
+    </div>
+</section>
+
+</body>
+</html>

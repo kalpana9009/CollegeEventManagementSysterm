@@ -1,0 +1,84 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Events | College Event Management</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<nav class="navbar">
+    <h2>Campus<span>Events.</span></h2>
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="#events">Events</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a href="#" class="login-btn">Login</a>
+    
+      </div>
+</nav>
+
+<section class="hero">
+    <div class="hero-content">
+        <p class="tagline">WELCOME TO CAMPUS EVENTS</p>
+        <h1>Make Your College Life<br>
+            <span>Unforgettable!</span>
+        </h1>
+        <p>Discover exciting college events, participate in activities
+           and create memories that last forever.</p>
+
+        <a href="#events" class="primary-btn">Explore Events →</a>
+    </div>
+</section>
+
+<section class="events" id="events">
+    <p class="tagline">WHAT'S HAPPENING</p>
+    <h2>Upcoming Events</h2>
+
+    <div class="event-container">
+
+        <div class="event-card">
+            <div class="event-image">💻</div>
+            <div class="event-info">
+                <span>TECHNICAL</span>
+                <h3>Tech Fest 2026</h3>
+                <p>Explore technology and innovation.</p>
+                <button>View Details</button>
+            </div>
+        </div>
+
+        <div class="event-card">
+            <div class="event-image">🎤</div>
+            <div class="event-info">
+                <span>CULTURAL</span>
+                <h3>Annual Fest</h3>
+                <p>Celebrate music, dance and creativity.</p>
+                <button>View Details</button>
+            </div>
+        </div>
+
+        <div class="event-card">
+            <div class="event-image">🏆</div>
+            <div class="event-info">
+                <span>SPORTS</span>
+                <h3>Sports Meet</h3>
+                <p>Show your talent and team spirit.</p>
+                <button>View Details</button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<footer id="contact">
+    <h2>CampusEvents.</h2>
+    <p>Making every college moment memorable.</p>
+    <p>© 2026 Campus Events. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
