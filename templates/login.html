@@ -1,45 +1,148 @@
-
-{% load static %}
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Login</title>
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <title>FESTORA - Login</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .login-container {
+            background: white;
+            width: 380px;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 32px;
+            font-weight: bold;
+            color: #e94560;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #e94560;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #e94560;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #c72c48;
+        }
+
+        .register-link {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        .register-link a {
+            color: #e94560;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .messages {
+            color: red;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+    </style>
 </head>
+
 <body>
 
-<div class="auth-container">
-    <div class="auth-card">
-        <h1>Welcome Back!</h1>
-        <p>Login to your CampusEvents account.</p>
+    <div class="login-container">
+
+        <div class="logo">FESTORA</div>
+
+        <h2>Student Login</h2>
 
         {% if messages %}
-            {% for message in messages %}
-                <p class="message">{{ message }}</p>
-            {% endfor %}
+            <div class="messages">
+                {% for message in messages %}
+                    <p>{{ message }}</p>
+                {% endfor %}
+            </div>
         {% endif %}
 
         <form method="POST">
             {% csrf_token %}
 
-            <input type="text" name="username"
-                   placeholder="Enter Username" required>
+            <label for="username">Username</label>
+            <input type="text"
+                   id="username"
+                   name="username"
+                   placeholder="Enter your username"
+                   required>
 
-            <input type="password" name="password"
-                   placeholder="Enter Password" required>
+            <label for="password">Password</label>
+            <input type="password"
+                   id="password"
+                   name="password"
+                   placeholder="Enter your password"
+                   required>
 
             <button type="submit">Login</button>
         </form>
 
-        <p>Don't have an account?
-            <a href="{% url 'register' %}">Register</a>
-        </p>
+        <div class="register-link">
+            Don't have an account?
+            <a href="{% url 'register' %}">Register Here</a>
+        </div>
 
-        <a href="{% url 'home' %}">Back to Home</a>
     </div>
-</div>
 
 </body>
 </html>
+```

@@ -4,10 +4,18 @@ from django.contrib.auth import login, logout, authenticate
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
+from django.shortcuts import get_object_or_404
+from .models import Event
+from .models import Event, EventRegistration
+
 
 
 def home(request):
-    return render(request, 'home.html')
+    events = Event.objects.all()
+
+    return render(request, 'home.html', {
+        'events': events
+    })
 
 
 def register(request):
@@ -73,3 +81,53 @@ def user_logout(request):
         return redirect('home')
 
     return redirect('dashboard')
+
+
+
+@login_required
+def register_event(request, event_id):
+
+    if request.method != 'POST':
+        return redirect('home')
+
+    event = get_object_or_404(Event, id=event_id)
+
+    already_registered = EventRegistration.objects.filter(
+        student=request.user,
+        event=event
+    ).exists()
+
+    if already_registered:
+        messages.info(request, 'You are already registered for this event!')
+
+    elif event.available_seats <= 0:
+        messages.error(request, 'Sorry! No seats are available.')
+
+    else:
+        EventRegistration.objects.create(
+            student=request.user,
+            event=event
+        )
+
+        event.available_seats -= 1
+        event.save()
+
+        messages.success(request, 'You have successfully registered!')
+
+    return redirect('dashboard')
+
+
+def user_login(request):
+    if request.method == 'POST':
+        username = request.POST.get('username')
+        password = request.POST.get('password')
+
+        user = authenticate(request, username=username, password=password)
+
+        if user is not None:
+            login(request, user)
+            return redirect('dashboard')
+
+        messages.error(request, 'Invalid username or password!')
+
+    return render(request, 'login.html')
